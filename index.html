@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Munshi Black Itrefine Mustard Oil - 100% natural, cold pressed and chemical free." />
+    <title>Munshi | Black Itrefine Mustard Oil</title>
+    <style>
+        :root {
+            --green: #0d4b2a;
+            --green2: #1c6b3c;
+            --gold: #c89b32;
+            --gold2: #e2bd63;
+            --cream: #fffaf0;
+            --dark: #182018;
+            --muted: #667064;
+            --white: #fff;
+            --shadow: 0 18px 45px rgba(28, 55, 34, .12);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--dark);
+            background: #fffdf7;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: auto
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 253, 247, .94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(13, 75, 42, .10);
+        }
+
+        .nav-inner {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: Georgia, serif;
+            color: var(--green)
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            background: #fff8df;
+        }
+
+        .brand strong {
+            font-size: 25px;
+            letter-spacing: 1px
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-weight: 600;
+            color: #334238
+        }
+
+        .nav-links a:hover {
+            color: var(--green)
+        }
+
+        .nav-btn {
+            background: var(--green);
+            color: white !important;
+            padding: 11px 19px;
+            border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(13, 75, 42, .18)
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            background: none;
+            font-size: 28px;
+            color: var(--green);
+            cursor: pointer
+        }
+
+        /* HERO */
+        .hero {
+            min-height: calc(100vh - 76px);
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(226, 189, 99, .18), transparent 30%),
+                linear-gradient(135deg, #fffdf7 0%, #fff8df 52%, #f2ead1 100%);
+        }
+
+        .hero:before,
+        .hero:after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(200, 155, 50, .28);
+            border-radius: 50%;
+            width: 420px;
+            height: 420px;
+            right: -220px;
+            top: -180px;
+        }
+
+        .hero:after {
+            width: 300px;
+            height: 300px;
+            left: -170px;
+            bottom: -160px;
+            right: auto;
+            top: auto
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.02fr .98fr;
+            gap: 55px;
+            align-items: center;
+            padding: 75px 0
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .eyebrow:before {
+            content: "";
+            width: 35px;
+            height: 2px;
+            background: var(--gold)
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            color: var(--green);
+            font-size: clamp(44px, 6vw, 76px);
+            line-height: .98;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: #9a6811
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #566158;
+            max-width: 580px;
+            margin-bottom: 28px
+        }
+
+        .actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: #fff;
+            box-shadow: 0 12px 25px rgba(13, 75, 42, .2)
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--gold);
+            color: var(--green);
+            background: #fffdf7
+        }
+
+        .hero-card {
+            position: relative;
+            background: rgba(255, 255, 255, .68);
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(200, 155, 50, .25)
+        }
+
+        .hero-card img {
+            width: 100%;
+            border-radius: 20px;
+            object-fit: cover
+        }
+
+        .floating-badge {
+            position: absolute;
+            right: -22px;
+            bottom: 24px;
+            background: var(--green);
+            color: #fff;
+            padding: 17px 19px;
+            border-radius: 18px;
+            font-weight: 800;
+            box-shadow: var(--shadow);
+        }
+
+        .floating-badge small {
+            display: block;
+            font-weight: 500;
+            opacity: .85
+        }
+
+        /* TRUST STRIP */
+        .trust {
+            background: var(--green);
+            color: white
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 22px 0;
+            text-align: center
+        }
+
+        .trust-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800
+        }
+
+        .trust-item span {
+            font-size: 22px;
+            color: var(--gold2)
+        }
+
+        section {
+            padding: 88px 0
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px
+        }
+
+        .section-head .eyebrow {
+            justify-content: center
+        }
+
+        .section-head h2 {
+            font-family: Georgia, serif;
+            color: var(--green);
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.1;
+            margin-bottom: 14px
+        }
+
+        .section-head p {
+            color: var(--muted)
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .about-image {
+            background: linear-gradient(145deg, #f7edcf, #fff);
+            padding: 18px;
+            border-radius: 28px;
+            box-shadow: var(--shadow)
+        }
+
+        .about-image img {
+            border-radius: 18px
+        }
+
+        .about-copy h3 {
+            font-family: Georgia, serif;
+            color: var(--green);
+            font-size: 34px;
+            margin-bottom: 14px
+        }
+
+        .about-copy p {
+            color: var(--muted);
+            margin-bottom: 18px
+        }
+
+        .ticks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 25px
+        }
+
+        .tick {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-weight: 700
+        }
+
+        .tick i {
+            font-style: normal;
+            background: #e7f3e8;
+            color: var(--green);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        /* FEATURES */
+        .features {
+            background: #f7f3e6
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+
+        .feature {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(35, 56, 38, .07);
+            border: 1px solid rgba(13, 75, 42, .07)
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: #f9ebc6;
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            margin-bottom: 18px
+        }
+
+        .feature h3 {
+            color: var(--green);
+            font-size: 20px;
+            margin-bottom: 7px
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        /* NUTRITION */
+        .nutrition-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px
+        }
+
+        .nutrition-card,
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(13, 75, 42, .08);
+            padding: 30px
+        }
+
+        .nutrition-card h3,
+        .product-card h3 {
+            color: var(--green);
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin-bottom: 18px
+        }
+
+        .nutrition-table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        .nutrition-table th,
+        .nutrition-table td {
+            padding: 11px 6px;
+            border-bottom: 1px solid #ece8dc;
+            text-align: left
+        }
+
+        .nutrition-table th {
+            color: var(--green);
+            font-size: 14px
+        }
+
+        .nutrition-table td {
+            font-size: 14px
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, var(--green), #08371f);
+            color: white
+        }
+
+        .product-card h3 {
+            color: #fff
+        }
+
+        .product-price {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--gold2);
+            margin: 15px 0
+        }
+
+        .product-meta {
+            display: grid;
+            gap: 12px;
+            margin: 22px 0
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, .15);
+            padding-bottom: 9px
+        }
+
+        .product-card .btn {
+            background: #fff;
+            color: var(--green)
+        }
+
+        /* CTA */
+        .cta {
+            background:
+                linear-gradient(rgba(8, 55, 31, .90), rgba(8, 55, 31, .90)),
+                url("munshi-banner.jpg") center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(34px, 5vw, 54px);
+            margin-bottom: 12px
+        }
+
+        .cta p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            opacity: .9
+        }
+
+        .cta .btn {
+            background: #fff;
+            color: var(--green)
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px
+        }
+
+        .contact-info h2 {
+            font-family: Georgia, serif;
+            color: var(--green);
+            font-size: 40px;
+            margin-bottom: 15px
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            margin-bottom: 20px
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 15px
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start
+        }
+
+        .contact-item b {
+            display: block;
+            color: var(--green)
+        }
+
+        .contact-item span {
+            color: var(--muted)
+        }
+
+        .contact-form {
+            background: #f7f3e6;
+            padding: 30px;
+            border-radius: 25px
+        }
+
+        .field {
+            margin-bottom: 15px
+        }
+
+        .field label {
+            display: block;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 6px
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ddd7c5;
+            border-radius: 12px;
+            background: #fff;
+            outline: none;
+            font: inherit
+        }
+
+        .field textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--gold)
+        }
+
+        .contact-form button {
+            border: 0;
+            cursor: pointer
+        }
+
+        /* FOOTER */
+        footer {
+            background: #082e1b;
+            color: #dce8df;
+            padding: 45px 0 22px
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 30px
+        }
+
+        footer h3 {
+            color: #fff;
+            font-family: Georgia, serif;
+            margin-bottom: 12px
+        }
+
+        footer p,
+        footer a {
+            color: #b9c8bd;
+            font-size: 14px
+        }
+
+        footer a:hover {
+            color: #fff
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 8px
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            padding-top: 18px;
+            text-align: center;
+            color: #91a69a;
+            font-size: 13px
+        }
+
+        /* MOBILE */
+        @media(max-width:850px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background: #fffdf7;
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-links.open {
+                display: flex
+            }
+
+            .nav-links a {
+                padding: 13px 0
+            }
+
+            .nav-btn {
+                text-align: center
+            }
+
+            .menu-btn {
+                display: block
+            }
+
+            .hero-grid,
+            .about-grid,
+            .nutrition-wrap,
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero-grid {
+                padding: 55px 0
+            }
+
+            .hero-copy {
+                text-align: center
+            }
+
+            .hero-copy .eyebrow {
+                justify-content: center
+            }
+
+            .hero-copy p {
+                margin-left: auto;
+                margin-right: auto
+            }
+
+            .actions {
+                justify-content: center
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            .about-image {
+                max-width: 650px;
+                margin: auto
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:520px) {
+            .nav-inner {
+                height: 68px
+            }
+
+            .nav-links {
+                top: 68px
+            }
+
+            .brand strong {
+                font-size: 21px
+            }
+
+            .brand-mark {
+                width: 37px;
+                height: 37px
+            }
+
+            section {
+                padding: 65px 0
+            }
+
+            .hero {
+                min-height: auto
+            }
+
+            .hero-grid {
+                padding: 45px 0
+            }
+
+            h1 {
+                font-size: 45px
+            }
+
+            .hero p {
+                font-size: 16px
+            }
+
+            .floating-badge {
+                right: 8px;
+                bottom: 8px;
+                font-size: 13px;
+                padding: 12px
+            }
+
+            .ticks {
+                grid-template-columns: 1fr
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr
+            }
+
+            .nutrition-card,
+            .product-card,
+            .contact-form {
+                padding: 22px
+            }
+        }
+
+        /* BACKEND CONNECTED ORDER & ACCOUNT AREA */
+        .backend-section { padding: 78px 0; background: #f7f4e9; }
+        .backend-section .section-head { margin-bottom: 30px; }
+        .backend-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: start; }
+        .backend-card { background: #fff; border: 1px solid rgba(13,75,42,.10); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); }
+        .backend-card h3 { color: var(--green); font-family: Georgia,serif; font-size: 25px; margin-bottom: 8px; }
+        .backend-card > p { color: var(--muted); margin-bottom: 20px; }
+        .backend-form { display: grid; gap: 14px; }
+        .backend-form .field { display: grid; gap: 7px; }
+        .backend-form label { font-weight: 650; color: #344238; font-size: 14px; }
+        .backend-form input, .backend-form textarea, .backend-form select { width: 100%; border: 1px solid #ddd7c5; border-radius: 12px; padding: 13px 14px; font: inherit; background: #fffdf8; color: var(--dark); outline: none; }
+        .backend-form input:focus, .backend-form textarea:focus, .backend-form select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,155,50,.12); }
+        .backend-form textarea { min-height: 95px; resize: vertical; }
+        .backend-form button { cursor: pointer; width: fit-content; }
+        .backend-message { min-height: 22px; font-size: 14px; font-weight: 600; color: var(--green); overflow-wrap: anywhere; }
+        .backend-message.error { color: #a52b24; }
+        .account-stack { display: grid; gap: 20px; }
+        .account-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .account-status { padding: 12px 14px; border-radius: 12px; background: #f1f6ee; color: var(--green); font-size: 14px; margin-bottom: 16px; }
+        .small-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+        @media(max-width:800px) { .backend-grid { grid-template-columns: 1fr; } }
+        @media(max-width:520px) { .backend-card { padding: 21px; } .account-row { grid-template-columns: 1fr; } }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand">
+                <div class="brand-mark">🌿</div>
+                <strong>MUNSHI</strong>
+            </a>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#benefits">Why Munshi</a>
+                <a href="#nutrition">Nutrition</a>
+                <a href="#order">Order</a>
+                <a href="#contact" class="nav-btn">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="eyebrow">Pure • Natural • Traditional</div>
+                    <h1>Munshi <span>Black</span><br>Itrefine<br>Mustard Oil</h1>
+                    <p>
+                        Kacchi Ghani mustard oil crafted for authentic taste and everyday cooking.
+                        100% natural, cold pressed and chemical free.
+                    </p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="#product">Explore Product →</a>
+                        <a class="btn btn-secondary" href="#about">Know More</a>
+                    </div>
+                </div>
+
+                <div class="hero-card">
+                    <img src="munshi-banner.jpg" alt="Munshi Black Itrefine Mustard Oil packaging banner">
+                    <div class="floating-badge">1 Litre <small>Net Weight: 910g</small></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="trust">
+            <div class="container trust-grid">
+                <div class="trust-item"><span>✓</span> 100% Natural</div>
+                <div class="trust-item"><span>❄</span> Cold Pressed</div>
+                <div class="trust-item"><span>⚗</span> Chemical Free</div>
+            </div>
+        </div>
+
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-image">
+                    <img src="munshi-banner.jpg" alt="Munshi mustard oil product banner">
+                </div>
+                <div class="about-copy">
+                    <div class="eyebrow">Our Story</div>
+                    <h3>Traditional goodness in every drop.</h3>
+                    <p>
+                        Munshi Black Itrefine Mustard Oil brings the familiar aroma and bold flavour
+                        of mustard oil to your kitchen. Our presentation is inspired by Indian fields,
+                        traditional values and purity.
+                    </p>
+                    <p>
+                        Designed around a simple promise: quality you can recognise and a taste that
+                        belongs in everyday Indian cooking.
+                    </p>
+                    <div class="ticks">
+                        <div class="tick"><i>✓</i> Kacchi Ghani</div>
+                        <div class="tick"><i>✓</i> 100% Natural</div>
+                        <div class="tick"><i>✓</i> Cold Pressed</div>
+                        <div class="tick"><i>✓</i> Chemical Free</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="benefits">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow">Why Munshi</div>
+                    <h2>Made for your everyday kitchen</h2>
+                    <p>Simple product values, clearly communicated through the same green-and-gold identity as your
+                        banner.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature">
+                        <div class="icon">🌿</div>
+                        <h3>100% Natural</h3>
+                        <p>Inspired by natural ingredients and traditional Indian cooking values.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon">❄️</div>
+                        <h3>Cold Pressed</h3>
+                        <p>A traditional cold-pressed positioning highlighted directly on the product artwork.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon">🧪</div>
+                        <h3>Chemical Free</h3>
+                        <p>The product banner communicates a chemical-free promise for a clean brand identity.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="nutrition">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow">Product Information</div>
+                    <h2>Nutrition & product details</h2>
+                    <p>Values below are transcribed from the nutrition panel visible in the supplied banner.</p>
+                </div>
+
+                <div class="nutrition-wrap">
+                    <div class="nutrition-card">
+                        <h3>Nutrition Information</h3>
+                        <table class="nutrition-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Per 100g</th>
+                                    <th>Per 10g</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Energy</td>
+                                    <td>170 kcal</td>
+                                    <td>17 kcal</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Fat</td>
+                                    <td>35.5 g</td>
+                                    <td>3.55 g</td>
+                                </tr>
+                                <tr>
+                                    <td>Saturated Fat</td>
+                                    <td>20.0 g</td>
+                                    <td>2.0 g</td>
+                                </tr>
+                                <tr>
+                                    <td>MUFA</td>
+                                    <td>10.0 g</td>
+                                    <td>1.0 g</td>
+                                </tr>
+                                <tr>
+                                    <td>PUFA</td>
+                                    <td>11.0 g</td>
+                                    <td>1.1 g</td>
+                                </tr>
+                                <tr>
+                                    <td>Trans Fat</td>
+                                    <td>0.0 g</td>
+                                    <td>0.0 g</td>
+                                </tr>
+                                <tr>
+                                    <td>Cholesterol</td>
+                                    <td>0.0 mg</td>
+                                    <td>0.0 mg</td>
+                                </tr>
+                                <tr>
+                                    <td>Sodium</td>
+                                    <td>30.0 mg</td>
+                                    <td>3.0 mg</td>
+                                </tr>
+                                <tr>
+                                    <td>Carbohydrates</td>
+                                    <td>3.0 g</td>
+                                    <td>0.3 g</td>
+                                </tr>
+                                <tr>
+                                    <td>Protein</td>
+                                    <td>1.3 g</td>
+                                    <td>0.13 g</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="product-card" id="product">
+                        <h3>Munshi Mustard Oil</h3>
+                        <p>Black Itrefine Mustard Oil • Kacchi Ghani</p>
+                        <div class="product-price">1 L</div>
+                        <div class="product-meta">
+                            <div class="meta"><span>Net Weight</span><strong>910g</strong></div>
+                            <div class="meta"><span>Process</span><strong>Cold Pressed</strong></div>
+                            <div class="meta"><span>Type</span><strong>Mustard Oil</strong></div>
+                            <div class="meta"><span>FSSAI</span><strong>Approved</strong></div>
+                        </div>
+                        <a class="btn" href="#order">Place Order Request →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="backend-section" id="order">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow">Customer Services</div>
+                    <h2>Order Munshi Mustard Oil</h2>
+                    <p>Send an order request directly to our website backend. Our team will contact you to confirm availability and delivery.</p>
+                </div>
+                <div class="backend-grid">
+                    <div class="backend-card">
+                        <h3>Place an Order</h3>
+                        <p>Fill in your contact and delivery details. No online payment is collected on this website.</p>
+                        <form class="backend-form" id="orderForm">
+                            <div class="field">
+                                <label for="orderProduct">Product</label>
+                                <select id="orderProduct" required><option value="">Loading products…</option></select>
+                            </div>
+                            <div class="account-row">
+                                <div class="field"><label for="orderName">Full Name</label><input id="orderName" maxlength="120" required placeholder="Your name"></div>
+                                <div class="field"><label for="orderPhone">Phone Number</label><input id="orderPhone" inputmode="tel" maxlength="15" required placeholder="10-digit mobile number"></div>
+                            </div>
+                            <div class="account-row">
+                                <div class="field"><label for="orderEmail">Email (optional)</label><input id="orderEmail" type="email" maxlength="254" placeholder="you@example.com"></div>
+                                <div class="field"><label for="orderQuantity">Quantity</label><input id="orderQuantity" type="number" min="1" max="500" value="1" required></div>
+                            </div>
+                            <div class="field"><label for="orderAddress">Full Delivery Address</label><textarea id="orderAddress" required maxlength="2000" placeholder="House / street, area, city, state, PIN code"></textarea></div>
+                            <div class="field"><label for="orderNotes">Additional Notes (optional)</label><textarea id="orderNotes" maxlength="2000" placeholder="Any delivery instructions"></textarea></div>
+                            <button class="btn btn-primary" type="submit" id="orderSubmit">Submit Order Request →</button>
+                            <div class="backend-message" id="orderMessage" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                    <div class="account-stack">
+                        <div class="backend-card">
+                            <h3>Customer Account</h3>
+                            <div class="account-status" id="accountStatus">You can place an order as a guest, or create an account to view your order history.</div>
+                            <form class="backend-form" id="signupForm">
+                                <h4>Create Account</h4>
+                                <div class="field"><label for="signupUsername">Username</label><input id="signupUsername" required maxlength="150" autocomplete="username"></div>
+                                <div class="account-row">
+                                    <div class="field"><label for="signupFirstName">First Name</label><input id="signupFirstName" required maxlength="150" autocomplete="given-name"></div>
+                                    <div class="field"><label for="signupLastName">Last Name</label><input id="signupLastName" maxlength="150" autocomplete="family-name"></div>
+                                </div>
+                                <div class="field"><label for="signupEmail">Email</label><input id="signupEmail" type="email" required autocomplete="email"></div>
+                                <div class="field"><label for="signupPhone">Phone</label><input id="signupPhone" required maxlength="15" inputmode="tel"></div>
+                                <div class="field"><label for="signupPassword">Password (minimum 8 characters)</label><input id="signupPassword" type="password" required minlength="8" autocomplete="new-password"></div>
+                                <button class="btn btn-primary" type="submit">Create Account</button>
+                                <div class="backend-message" id="signupMessage" role="status" aria-live="polite"></div>
+                            </form>
+                            <div style="height:1px;background:#eee8d8;margin:22px 0"></div>
+                            <form class="backend-form" id="loginForm">
+                                <h4>Already Registered? Login</h4>
+                                <div class="field"><label for="loginUsername">Username</label><input id="loginUsername" required autocomplete="username"></div>
+                                <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+                                <button class="btn btn-secondary" type="submit">Login</button>
+                                <div class="backend-message" id="loginMessage" role="status" aria-live="polite"></div>
+                            </form>
+                            <button class="btn btn-secondary" type="button" id="logoutButton" hidden style="margin-top:14px">Logout</button>
+                            <p class="small-note">Account login is optional for placing an order. Your password is handled by Django's authentication system.</p>
+                        </div>
+                        <div class="backend-card">
+                            <h3>My Recent Orders</h3>
+                            <p id="ordersHelp">Login to view orders placed from your account.</p>
+                            <div id="myOrders" class="small-note" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Shuddhta hamari, bharosa aapka.</h2>
+                <p>
+                    Bring the traditional character of mustard oil to your kitchen with the Munshi brand.
+                </p>
+                <a class="btn" href="#contact">Get in Touch →</a>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <div class="eyebrow">Contact</div>
+                    <h2>Let's talk about Munshi.</h2>
+                    <p>For product enquiries, distribution and business information, use the form or the details below.
+                    </p>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div>📍</div>
+                            <div><b>Manufacturing & Marketing Plant</b><span>Gali No. 1, Panch Vihar Colony, Quarsi,
+                                    Koil, Aligarh, Uttar Pradesh - 202001</span></div>
+                        </div>
+                        <div class="contact-item">
+                            <div>✓</div>
+                            <div><b>FSSAI Licence</b><span>22726133001324</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="field">
+                        <label for="name">Your Name</label>
+                        <input id="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="field">
+                        <label for="phone">Phone / Email</label>
+                        <input id="phone" required placeholder="Enter your contact">
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" required placeholder="Write your enquiry..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Send Enquiry →</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>MUNSHI</h3>
+                <p>Black Itrefine Mustard Oil — Kacchi Ghani. 100% natural, cold pressed and chemical free.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#benefits">Why Munshi</a>
+                    <a href="#nutrition">Nutrition</a>
+                </div>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Aligarh, Uttar Pradesh - 202001</p>
+                <p>FSSAI Lic. No. 22726133001324</p>
+            </div>
+        </div>
+        <div class="container copyright">© 2026 Munshi Mustard Oil. All rights reserved.</div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+        document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+        // Keep the frontend and backend on the same hostname so session cookies work locally.
+        const API_BASE = `http://${window.location.hostname || "127.0.0.1"}:8000`;
+        let csrfToken = "";
+        let currentProductId = null;
+
+        async function getCsrfToken() {
+            const response = await fetch(`${API_BASE}/api/csrf/`, { credentials: "include" });
+            if (!response.ok) throw new Error("Backend se CSRF token nahi mil raha. Django server check karein.");
+            const data = await response.json();
+            csrfToken = data.csrfToken;
+            return csrfToken;
+        }
+
+        function formatError(data) {
+            if (!data) return "Request complete nahi ho payi.";
+            if (typeof data === "string") return data;
+            if (data.detail) return data.detail;
+            return Object.entries(data).map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join(", ") : typeof value === "object" ? JSON.stringify(value) : value}`).join(" | ");
+        }
+
+        async function apiRequest(path, options = {}) {
+            const method = (options.method || "GET").toUpperCase();
+            const headers = { ...(options.headers || {}) };
+            if (method !== "GET" && method !== "HEAD") {
+                await getCsrfToken();
+                headers["Content-Type"] = "application/json";
+                headers["X-CSRFToken"] = csrfToken;
+            }
+            const response = await fetch(`${API_BASE}${path}`, {
+                ...options, method, headers, credentials: "include"
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(formatError(data));
+            return data;
+        }
+
+        function showMessage(id, message, isError = false) {
+            const element = document.getElementById(id);
+            element.textContent = message;
+            element.classList.toggle("error", isError);
+        }
+
+        async function loadProducts() {
+            const select = document.getElementById("orderProduct");
+            try {
+                const products = await apiRequest("/api/products/");
+                select.replaceChildren();
+                if (!products.length) {
+                    const option = document.createElement("option"); option.value = ""; option.textContent = "No products currently available"; select.append(option); return;
+                }
+                products.forEach(product => {
+                    const option = document.createElement("option");
+                    option.value = product.id;
+                    option.textContent = `${product.name} — ${product.size_label} (${product.net_weight})`;
+                    select.append(option);
+                });
+                currentProductId = products[0].id;
+            } catch (error) {
+                select.replaceChildren();
+                const option = document.createElement("option"); option.value = ""; option.textContent = "Could not load products — start Django backend"; select.append(option);
+                showMessage("orderMessage", error.message, true);
+            }
+        }
+
+        async function refreshAccount() {
+            try {
+                const me = await apiRequest("/api/auth/me/");
+                const status = document.getElementById("accountStatus");
+                if (me.authenticated) {
+                    status.textContent = `Logged in as ${me.first_name || me.username}. You can now see your account orders.`;
+                    document.getElementById("logoutButton").hidden = false;
+                    document.getElementById("ordersHelp").textContent = "Your latest orders:";
+                    if (me.first_name) document.getElementById("orderName").value = me.first_name;
+                    if (me.email) document.getElementById("orderEmail").value = me.email;
+                    if (me.phone) document.getElementById("orderPhone").value = me.phone;
+                    const orders = await apiRequest("/api/orders/mine/");
+                    const container = document.getElementById("myOrders");
+                    container.replaceChildren();
+                    if (!orders.length) { container.textContent = "Abhi tak koi order nahi hai."; }
+                    orders.forEach(order => {
+                        const item = document.createElement("div");
+                        item.style.cssText = "padding:10px 0;border-bottom:1px solid #eee8d8";
+                        item.textContent = `#${order.id} · ${order.product_name} · Qty ${order.quantity} · ${order.status}`;
+                        container.append(item);
+                    });
+                } else {
+                    status.textContent = "You can place an order as a guest, or create an account to view your order history.";
+                    document.getElementById("logoutButton").hidden = true;
+                    document.getElementById("ordersHelp").textContent = "Login to view orders placed from your account.";
+                    document.getElementById("myOrders").textContent = "";
+                }
+            } catch (error) {
+                document.getElementById("accountStatus").textContent = "Backend connect nahi ho paya. Django server start karke page refresh karein.";
+            }
+        }
+
+        document.getElementById("orderForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const button = document.getElementById("orderSubmit");
+            button.disabled = true;
+            showMessage("orderMessage", "Submitting your order request…");
+            const payload = {
+                product: Number(document.getElementById("orderProduct").value),
+                customer_name: document.getElementById("orderName").value.trim(),
+                phone: document.getElementById("orderPhone").value.trim(),
+                email: document.getElementById("orderEmail").value.trim(),
+                quantity: Number(document.getElementById("orderQuantity").value),
+                delivery_address: document.getElementById("orderAddress").value.trim(),
+                notes: document.getElementById("orderNotes").value.trim()
+            };
+            try {
+                const result = await apiRequest("/api/orders/", { method: "POST", body: JSON.stringify(payload) });
+                showMessage("orderMessage", `Order request #${result.id} received. Our team will contact you to confirm it.`);
+                this.reset();
+                document.getElementById("orderQuantity").value = 1;
+                await refreshAccount();
+            } catch (error) { showMessage("orderMessage", error.message, true); }
+            finally { button.disabled = false; }
+        });
+
+        document.getElementById("signupForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const payload = {
+                username: document.getElementById("signupUsername").value.trim(),
+                first_name: document.getElementById("signupFirstName").value.trim(),
+                last_name: document.getElementById("signupLastName").value.trim(),
+                email: document.getElementById("signupEmail").value.trim(),
+                phone: document.getElementById("signupPhone").value.trim(),
+                password: document.getElementById("signupPassword").value
+            };
+            try {
+                await apiRequest("/api/auth/signup/", { method: "POST", body: JSON.stringify(payload) });
+                showMessage("signupMessage", "Account created and logged in successfully.");
+                this.reset(); await refreshAccount();
+            } catch (error) { showMessage("signupMessage", error.message, true); }
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const payload = {
+                username: document.getElementById("loginUsername").value.trim(),
+                password: document.getElementById("loginPassword").value
+            };
+            try {
+                await apiRequest("/api/auth/login/", { method: "POST", body: JSON.stringify(payload) });
+                showMessage("loginMessage", "Login successful.");
+                this.reset(); await refreshAccount();
+            } catch (error) { showMessage("loginMessage", error.message, true); }
+        });
+
+        document.getElementById("logoutButton").addEventListener("click", async () => {
+            try { await apiRequest("/api/auth/logout/", { method: "POST", body: JSON.stringify({}) }); await refreshAccount(); }
+            catch (error) { showMessage("loginMessage", error.message, true); }
+        });
+
+        document.getElementById("contactForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const button = this.querySelector('button[type="submit"]');
+            button.disabled = true;
+            try {
+                await apiRequest("/api/enquiries/", { method: "POST", body: JSON.stringify({
+                    name: document.getElementById("name").value.trim(),
+                    contact: document.getElementById("phone").value.trim(),
+                    message: document.getElementById("message").value.trim()
+                }) });
+                alert("Thank you! Your enquiry has been saved successfully.");
+                this.reset();
+            } catch (error) { alert(`Enquiry submit nahi hui: ${error.message}`); }
+            finally { button.disabled = false; }
+        });
+
+        loadProducts();
+        refreshAccount();
+    </script>
+</body>
+
+</html>
