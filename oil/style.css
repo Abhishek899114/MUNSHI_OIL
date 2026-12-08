@@ -1,0 +1,209 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --green: #0d4b2a;
+    --green2: #1c6b3c;
+    --gold: #c89b32;
+    --gold2: #e2bd63;
+    --cream: #fffaf0;
+    --dark: #182018;
+    --muted: #667064;
+    --shadow: 0 18px 45px rgba(28, 55, 34, .12);
+    --radius: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--dark);
+    background: #fffdf7;
+    line-height: 1.6;
+}
+
+.container { width: min(1120px, 92%); margin: auto; }
+h1, h2, h3 { font-family: Georgia, serif; color: var(--green); }
+.section-title { text-align: center; font-size: 36px; margin-bottom: 40px; }
+.section-padding { padding: 80px 0; }
+
+/* =========================================
+   2. HEADER & SEARCH
+   ========================================= */
+.navbar {
+    position: sticky; top: 0; z-index: 2000;
+    background: rgba(255, 253, 247, .94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(13, 75, 42, .10);
+    padding: 15px 0;
+}
+.nav-inner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.brand { font-size: 26px; font-weight: bold; text-decoration: none; color: var(--green); }
+
+.search-box { flex: 1; max-width: 400px; }
+.search-box input {
+    width: 100%; padding: 10px 15px; border: 1px solid var(--gold); 
+    border-radius: 999px; outline: none; transition: 0.3s;
+}
+.search-box input:focus { border-color: var(--green); box-shadow: 0 0 8px rgba(13,75,42,0.2); }
+
+.cart-btn {
+    background: var(--green); color: white; padding: 10px 20px; 
+    border: none; border-radius: 999px; cursor: pointer; font-weight: bold;
+    transition: 0.3s;
+}
+.cart-btn:hover { background: var(--gold); color: var(--green); }
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+    position: relative; height: 85vh; min-height: 500px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+}
+.hero-slide {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 1;
+}
+.hero-slide.active { opacity: 1; }
+
+.hero::after {
+    content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+    background: rgba(0, 0, 0, 0.4); z-index: 2;
+}
+
+.hero-content {
+    position: relative; z-index: 3; text-align: center;
+    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px);
+    padding: 40px; border-radius: 20px; max-width: 600px;
+    border: 2px solid var(--gold); width: 90%;
+}
+.hero-content h1 { font-size: 42px; margin-bottom: 15px; }
+.hero-content p { font-size: 18px; color: var(--muted); margin-bottom: 20px; }
+.btn-main {
+    display: inline-block; background: var(--green); color: white;
+    padding: 12px 30px; border-radius: 999px; text-decoration: none; font-weight: bold;
+}
+
+/* =========================================
+   4. BENEFITS SECTION
+   ========================================= */
+.benefits-bg { background: var(--cream); }
+.benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.benefit-card {
+    background: white; padding: 30px; border-radius: var(--radius);
+    text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-bottom: 4px solid var(--gold);
+}
+.benefit-card i { font-size: 40px; color: var(--green); margin-bottom: 15px; }
+.benefit-card h3 { margin-bottom: 10px; font-size: 22px; }
+
+/* =========================================
+   5. COMPARISON TABLE
+   ========================================= */
+.compare-table {
+    width: 100%; border-collapse: collapse; background: white;
+    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+}
+.compare-table th, .compare-table td { padding: 18px; text-align: center; border-bottom: 1px solid #eee; }
+.compare-table th { background: var(--green); color: white; font-size: 18px; }
+.compare-table td:first-child { text-align: left; font-weight: bold; color: var(--green); }
+.munshi-col { background: #f0fdf4; border-left: 2px solid var(--green); border-right: 2px solid var(--green); }
+.check { color: #16a34a; font-size: 20px; }
+.cross { color: #dc2626; font-size: 20px; }
+
+/* =========================================
+   6. PRODUCT GRID
+   ========================================= */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+.product-card {
+    background: white; border-radius: var(--radius); padding: 15px; 
+    box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column;
+}
+.product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 15px; }
+.product-desc { color: var(--muted); font-size: 14px; margin-bottom: 15px; flex-grow: 1; }
+.product-price { font-size: 22px; font-weight: bold; color: var(--gold); margin-bottom: 15px; }
+.add-to-cart-btn {
+    background: #fffdf7; border: 1px solid var(--gold); color: var(--green); 
+    padding: 10px; border-radius: 12px; cursor: pointer; font-weight: bold; width: 100%;
+}
+.add-to-cart-btn:hover { background: var(--green); color: white; }
+
+/* =========================================
+   7. FOOTER
+   ========================================= */
+footer { background: var(--dark); color: #fff; padding: 60px 0 20px; margin-top: 40px;}
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+.footer-col h3 { color: var(--gold); margin-bottom: 20px; font-size: 22px; }
+.footer-col p, .footer-col a { color: #ccc; text-decoration: none; display: block; margin-bottom: 10px; }
+.footer-col a:hover { color: var(--gold); }
+.social-icons { display: flex; gap: 15px; margin-top: 15px; }
+.social-icons a { 
+    background: rgba(255,255,255,0.1); width: 40px; height: 40px; 
+    display: flex; align-items: center; justify-content: center; 
+    border-radius: 50%; font-size: 18px; transition: 0.3s;
+}
+.social-icons a:hover { background: var(--gold); color: var(--dark); }
+.footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #888; }
+
+/* =========================================
+   8. CART MODAL
+   ========================================= */
+.cart-modal {
+    position: fixed; top: 0; right: -100%; width: 350px; max-width: 100%; height: 100vh;
+    background: white; box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+    z-index: 3000; transition: 0.4s; padding: 25px; display: flex; flex-direction: column;
+}
+.cart-modal.open { right: 0; }
+.cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--cream); padding-bottom: 15px; margin-bottom: 15px; }
+.close-cart { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--green); }
+.cart-items { flex-grow: 1; overflow-y: auto; margin-bottom: 20px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.cart-total { font-size: 20px; font-weight: bold; color: var(--green); text-align: right; margin-bottom: 15px; }
+.checkout-form input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; }
+.whatsapp-btn { background: #25D366; color: white; width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; }
+
+/* =========================================
+   9. MEDIA QUERIES (MOBILES/TABLETS)
+   ========================================= */
+@media (max-width: 768px) {
+    .compare-table { display: block; overflow-x: auto; white-space: nowrap; }
+    .hero-content h1 { font-size: 32px; }
+    .section-padding { padding: 50px 0; }
+}
+
+@media (max-width: 576px) {
+    .nav-inner { 
+        justify-content: space-between; 
+    }
+    
+    /* 🌟 LOGO CENTER KARNE KA NAYA CODE 🌟 */
+    .brand { 
+        width: 100%;             /* Isse logo top ki poori jagah le lega */
+        display: flex;           
+        justify-content: center; /* Image exact center mein aayegi */
+        margin-bottom: 10px;     /* Niche ke search/cart se gap ke liye */
+    }
+    /* ------------------------------------ */
+
+    .search-box { width: 100%; max-width: 100%; order: 3; margin-top: 5px; }
+    .cart-btn { padding: 8px 15px; font-size: 14px; }
+    .hero { min-height: 400px; height: 60vh; }
+    .hero-content { padding: 25px 15px; width: 95%; }
+    .hero-content h1 { font-size: 28px; line-height: 1.2; }
+    .hero-content p { font-size: 15px; margin-bottom: 15px; }
+    .btn-main { padding: 10px 24px; font-size: 15px; }
+    .section-title { font-size: 26px; margin-bottom: 25px; }
+    .section-padding { padding: 40px 0; }
+    .product-grid, .benefits-grid, .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+    .compare-table th, .compare-table td { padding: 12px 10px; font-size: 14px; }
+    .footer-col { text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
+    .footer-col:last-child { border-bottom: none; }
+    .social-icons { justify-content: center; }
+    footer { padding: 40px 0 20px; }
+    .cart-modal { padding: 15px; width: 100%; }
+}
